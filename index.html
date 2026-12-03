@@ -1,1 +1,29 @@
-﻿<!doctype html><html lang="es"><head><meta charset="utf-8"><title>REMOTO-842</title></head><body>hola, soy REMOTO-842</body></html>
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REMOTO-842</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-content: center; justify-items: center; gap: 2rem; background: #f3f5fa; color: #202634; font-family: system-ui, sans-serif; }
+    h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); text-align: center; }
+    .cube { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(70vw, 240px); aspect-ratio: 1; padding: 8px; border-radius: 12px; background: #171b24; box-shadow: 0 16px 32px #20263433; animation: turn 4s ease-in-out infinite; }
+    .tile { border-radius: 5px; animation: colors 4s ease-in-out infinite; }
+    .tile:nth-child(3n + 1) { background: #ef4444; }
+    .tile:nth-child(3n + 2) { background: #facc15; }
+    .tile:nth-child(3n) { background: #3b82f6; }
+    @keyframes turn { 0%, 15%, 100% { transform: rotate(0); } 40%, 60% { transform: rotate(90deg); } 85% { transform: rotate(180deg); } }
+    @keyframes colors { 0%, 15%, 85%, 100% { filter: hue-rotate(0); } 40%, 60% { filter: hue-rotate(90deg); } }
+    @media (prefers-reduced-motion: reduce) { .cube, .tile { animation: none; } }
+  </style>
+</head>
+<body>
+  <h1>hola, soy REMOTO-842</h1>
+  <div class="cube" role="img" aria-label="Cubo de Rubik de colores animado">
+    <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+    <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+    <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+  </div>
+</body>
+</html>
