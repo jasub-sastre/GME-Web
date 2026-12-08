@@ -1,88 +1,1240 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>REMOTO-842</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Morning English – Academia de Inglés</title>
+  <meta name="description" content="Aprende inglés hablando desde el primer día. Clases de conversación con profesores de las mejores universidades de Colombia. Los precios más económicos de Latinoamérica." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito:wght@400;600;700&family=Bebas+Neue&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/images/Logo GME PNG.png" type="image/png" sizes="40x40">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sky:    { DEFAULT: '#1BADE4', dark: '#0e7fc0', deeper: '#0a5a8a' },
+            navy:   { DEFAULT: '#0D2C54', light: '#1a3f73' },
+            red:    { DEFAULT: '#E8192C', dark: '#b3101f' },
+            gold:   { DEFAULT: '#F5A623' },
+            cream:  { DEFAULT: '#F7FBFF' },
+          },
+          fontFamily: {
+            display: ['Sora', 'sans-serif'],
+            body:    ['Nunito', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
   <style>
-    * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; display: grid; place-content: center; justify-items: center; gap: 4rem; background: #f3f5fa; color: #202634; font-family: system-ui, sans-serif; }
-    h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); text-align: center; }
-    .scenes { display: flex; flex-wrap: wrap; justify-content: center; }
-    .scene { --size: min(48vw, 190px); width: var(--size); height: var(--size); perspective: 700px; margin: 2rem; cursor: grab; touch-action: none; user-select: none; }
-    .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateX(-25deg) rotateY(-35deg); animation: turn 10s linear infinite; }
-    .scene.reverse .cube { animation-direction: reverse; }
-    .scene.dragging { cursor: grabbing; }
-    .face { position: absolute; inset: 0; border: 5px solid #171b24; border-radius: 6px; background-color: var(--color); background-image: linear-gradient(to right, transparent calc(33.333% - 3px), #171b24 calc(33.333% - 3px), #171b24 calc(33.333% + 3px), transparent calc(33.333% + 3px), transparent calc(66.666% - 3px), #171b24 calc(66.666% - 3px), #171b24 calc(66.666% + 3px), transparent calc(66.666% + 3px)), linear-gradient(to bottom, transparent calc(33.333% - 3px), #171b24 calc(33.333% - 3px), #171b24 calc(33.333% + 3px), transparent calc(33.333% + 3px), transparent calc(66.666% - 3px), #171b24 calc(66.666% - 3px), #171b24 calc(66.666% + 3px), transparent calc(66.666% + 3px)); backface-visibility: hidden; }
-    .front  { --color: #ef4444; transform: translateZ(calc(var(--size) / 2)); }
-    .back   { --color: #f97316; transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
-    .right  { --color: #3b82f6; transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
-    .left   { --color: #22c55e; transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
-    .top    { --color: #f8fafc; transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
-    .bottom { --color: #facc15; transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
-    @keyframes turn { from { transform: rotateX(-25deg) rotateY(-35deg); } to { transform: rotateX(-25deg) rotateY(325deg); } }
-    @media (prefers-reduced-motion: reduce) { .cube { animation: none; } }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Sora', sans-serif; }
+
+    /* Navbar glass */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { background: rgba(13,44,84,0.97); backdrop-filter: blur(12px); box-shadow: 0 2px 24px rgba(0,0,0,0.18); }
+
+    /* Hero — contenedor base */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+      background: #0D2C54; /* fallback si el video no carga */
+    }
+
+    /* Video de fondo fullscreen */
+    #hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Overlay oscuro-azulado encima del video para que el texto se lea bien */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        135deg,
+        rgba(13, 44, 84, 0.82) 0%,
+        rgba(14, 127, 192, 0.70) 50%,
+        rgba(27, 173, 228, 0.60) 100%
+      );
+    }
+
+    /* Patrón sutil encima del overlay */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Orb animados encima del overlay */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: 3;
+    }
+
+    /* Badge pill */
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 6px 16px; font-size: 0.8rem; color: #fff; backdrop-filter: blur(4px); }
+
+    /* Method card */
+    .method-card { transition: transform 0.25s, box-shadow 0.25s; }
+    .method-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(27,173,228,0.18); }
+
+    /* Teacher card */
+    .teacher-card { transition: transform 0.25s, box-shadow 0.25s; }
+    .teacher-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(13,44,84,0.14); }
+
+    /* Testimonial card */
+    .testi-card { transition: transform 0.25s; }
+    .testi-card:hover { transform: translateY(-4px); }
+
+    /* WhatsApp float */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; }
+    .wa-float a {
+      display: flex; align-items: center; gap: 10px;
+      background: #25D366; color: #fff;
+      border-radius: 999px; padding: 14px 22px;
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: waggle 3s ease-in-out infinite;
+    }
+    .wa-float a:hover { transform: scale(1.06); box-shadow: 0 10px 32px rgba(37,211,102,0.6); }
+    @keyframes waggle { 0%,100%{transform:rotate(0deg)} 20%{transform:rotate(-6deg)} 40%{transform:rotate(6deg)} 60%{transform:rotate(-3deg)} 80%{transform:rotate(3deg)} }
+
+    /* Section divider wave */
+    .wave-divider svg { display: block; }
+
+    /* Underline accent */
+    .accent-underline { position: relative; display: inline-block; }
+    .accent-underline::after { content:''; position: absolute; left:0; bottom:-4px; width:100%; height:4px; background: linear-gradient(90deg, #E8192C, #1BADE4); border-radius: 2px; }
+
+    /* Form inputs */
+    .form-input { width: 100%; border: 2px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; font-family: 'Nunito', sans-serif; font-size: 1rem; transition: border 0.2s, box-shadow 0.2s; outline: none; }
+    .form-input:focus { border-color: #1BADE4; box-shadow: 0 0 0 3px rgba(27,173,228,0.15); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Hamburger */
+    #mobile-menu { transition: max-height 0.35s ease, opacity 0.3s; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+
+    /* Compare table */
+    .compare-row:nth-child(even) { background: #f0f9ff; }
+
+    /* Stars */
+    .stars { color: #F5A623; }
+
+    /* Gradient text */
+    .grad-text { background: linear-gradient(90deg, #1BADE4, #0D2C54); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .grad-text-red { background: linear-gradient(90deg, #E8192C, #F5A623); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Floating label badge on teacher */
+    .univ-badge { font-size: 0.72rem; background: linear-gradient(135deg,#0D2C54,#1BADE4); color:#fff; border-radius: 6px; padding: 3px 10px; display: inline-block; }
+
+    /* ── HERO animated background ── */
+    /* Orbs animados */
+    .hero-orb-anim {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      z-index: 3;
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(0px) scale(1);    opacity: 0.18; }
+      50%      { transform: translateY(-26px) scale(1.10); opacity: 0.26; }
+    }
+
+    /* Palabras flotantes — encima del video y overlay */
+    .float-word {
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+      color: rgba(255,255,255,0.07);
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      white-space: nowrap;
+      animation: wordRise linear infinite;
+    }
+    @keyframes wordRise {
+      0%   { transform: translateY(108vh) rotate(-7deg); opacity: 0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 1; }
+      100% { transform: translateY(-110px) rotate(-7deg); opacity: 0; }
+    }
+
+    /* Panel derecho visible en tablet */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero-tablet-panel { display: block !important; }
+    }
+
+    /* ═══ MÓVIL — hero completamente optimizado ═══ */
+    @media (max-width: 767px) {
+
+      /* El hero ocupa la pantalla pero no más */
+      .hero-bg { min-height: 100svh; }
+
+      /* Quitar padding excesivo en móvil */
+      #inicio > div { padding-top: 4rem !important; padding-bottom: 5rem !important; }
+
+      /* Una sola columna centrada */
+      #inicio .grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0 !important;
+      }
+
+      /* Badges: uno por línea en móvil pequeño, flex-wrap en más grande */
+      #inicio .flex.gap-2.mb-6 {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 6px !important;
+      }
+
+      /* Título más compacto en móvil */
+      #inicio h1 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1rem !important;
+      }
+
+      /* Párrafo más corto */
+      #inicio p.text-lg {
+        font-size: 0.95rem !important;
+        margin-bottom: 1.25rem !important;
+      }
+
+      /* Botones apilados, ancho completo */
+      #inicio .flex.flex-wrap.gap-4 {
+        flex-direction: column !important;
+        width: 100% !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      #inicio .flex.flex-wrap.gap-4 a {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 14px 20px !important;
+        font-size: 0.9rem !important;
+      }
+
+      /* Stats centradas y más compactas */
+      #inicio .flex.flex-wrap.gap-8 {
+        justify-content: center !important;
+        gap: 1.5rem !important;
+        margin-top: 1.5rem !important;
+        padding-top: 1rem !important;
+      }
+      #inicio .flex.flex-wrap.gap-8 > div {
+        text-align: center !important;
+      }
+      #inicio .font-extrabold.text-3xl {
+        font-size: 1.75rem !important;
+      }
+
+      /* Ocultar columna derecha (imagen) en móvil */
+      .hero-tablet-panel { display: none !important; }
+
+      /* Botón flotante de WA más pequeño en móvil */
+      .wa-float { bottom: 16px !important; right: 16px !important; }
+      .wa-float a { padding: 12px 16px !important; font-size: 0.8rem !important; }
+    }
+
+    /* ═══ TABLET — ajuste fino ═══ */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero-tablet-panel { display: block !important; }
+      #inicio h1 { font-size: 2.5rem !important; }
+    }
   </style>
 </head>
-<body>
-  <h1>hola, soy REMOTO-842</h1>
-  <div class="scenes">
-    <div class="scene" role="img" aria-label="Cubo de Rubik tridimensional; arrastra para girarlo">
-      <div class="cube">
-        <div class="face front"></div><div class="face back"></div>
-        <div class="face right"></div><div class="face left"></div>
-        <div class="face top"></div><div class="face bottom"></div>
+<body class="bg-white text-gray-800">
+
+<!-- ============================================================
+     FLOATING WHATSAPP BUTTON
+============================================================ -->
+<div class="wa-float">
+  <a href="https://wa.me/573502412467?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Good%20Morning%20English" target="_blank" rel="noopener">
+    <!-- WhatsApp icon -->
+    <svg width="24" height="24" fill="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>¡Escríbenos!</span>
+  </a>
+</div>
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <!-- PLACEHOLDER: Reemplaza esta imagen con tu logo real -->
+        <img src="assets/images/GME min.png" alt="Good Morning English Logo" class="h-10 w-auto object-contain drop-shadow" onerror="this.style.display='none'" />
+        <span class="hidden sm:block leading-tight">
+          <span style="font-family:'Bebas Neue','Arial Narrow',sans-serif;font-size:1.25rem;letter-spacing:0.07em;color:#ffffff;line-height:1;display:block;">Good Morning</span>
+          <span style="font-family:'Dancing Script',cursive;font-weight:700;font-size:1.4rem;color:#e34e4f;line-height:1;display:block;">English</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden lg:flex items-center gap-6 text-white font-body font-semibold text-sm">
+        <li><a href="#inicio" class="hover:text-[#1BADE4] transition">Inicio</a></li>
+        <li><a href="#sobre" class="hover:text-[#1BADE4] transition">Sobre Nosotros</a></li>
+        <li><a href="#metodo" class="hover:text-[#1BADE4] transition">Nuestro Método</a></li>
+        <li><a href="#profesores" class="hover:text-[#1BADE4] transition">Profesores</a></li>
+        <li><a href="#porque" class="hover:text-[#1BADE4] transition">¿Por qué nosotros?</a></li>
+        <li><a href="#contacto" class="hover:text-[#1BADE4] transition">Contacto</a></li>
+      </ul>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <!-- Social Icons -->
+        <div class="hidden lg:flex items-center gap-2">
+          <a href="https://www.tiktok.com/@good.morning.engl" target="_blank" rel="noopener" class="text-white hover:text-[#1BADE4] transition p-1" title="TikTok">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@GoodMorningEnglishp" target="_blank" rel="noopener" class="text-white hover:text-red transition p-1" title="YouTube">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/goodmorning.english/" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition p-1" title="Instagram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="https://wa.me/573502412467?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Good%20Morning%20English" target="_blank" rel="noopener"
+           class="hidden sm:flex items-center gap-2 bg-[#E8192C] hover:bg-red-dark text-white font-display font-bold text-sm px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 shadow-lg">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Habla con nosotros
+        </a>
+
+        <!-- Hamburger -->
+        <button id="hamburger" class="lg:hidden text-white p-2 focus:outline-none" aria-label="Menú">
+          <svg id="ham-icon" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="scene reverse" role="img" aria-label="Cubo de Rubik tridimensional con giro inverso; arrastra para girarlo">
-      <div class="cube">
-        <div class="face front"></div><div class="face back"></div>
-        <div class="face right"></div><div class="face left"></div>
-        <div class="face top"></div><div class="face bottom"></div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="lg:hidden bg-navy rounded-b-2xl px-4 pb-4">
+      <ul class="flex flex-col gap-3 pt-3 text-white font-body font-semibold">
+        <li><a href="#inicio" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Inicio</a></li>
+        <li><a href="#sobre" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Sobre Nosotros</a></li>
+        <li><a href="#metodo" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Nuestro Método</a></li>
+        <li><a href="#profesores" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Profesores</a></li>
+        <li><a href="#porque" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">¿Por qué nosotros?</a></li>
+        <li><a href="#contacto" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Contacto</a></li>
+      </ul>
+      <div class="flex gap-4 mt-4 pt-3 border-t border-white/10">
+        <a href="https://www.tiktok.com/@good.morning.engl" target="_blank" rel="noopener" class="text-white hover:text-[#1BADE4]">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@GoodMorningEnglishp" target="_blank" rel="noopener" class="text-white hover:text-red-500">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/goodmorning.english/" target="_blank" rel="noopener" class="text-white hover:text-pink-400">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://wa.me/573502412467" target="_blank" rel="noopener" class="ml-auto flex items-center gap-2 bg-green-500 text-white text-sm font-bold px-4 py-2 rounded-full">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
       </div>
     </div>
   </div>
-  <script>
-    document.querySelectorAll('.scene').forEach((scene) => {
-      const cube = scene.querySelector('.cube');
-      let rotationX = -25;
-      let rotationY = -35;
-      let activePointer = null;
-      let previousX = 0;
-      let previousY = 0;
+</nav>
 
-      scene.addEventListener('pointerdown', (event) => {
-        if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
-        const animation = cube.getAnimations()[0];
-        const progress = animation?.effect.getComputedTiming().progress;
-        if (progress != null) rotationY += progress * 360;
-        cube.style.animation = 'none';
-        cube.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
-        activePointer = event.pointerId;
-        previousX = event.clientX;
-        previousY = event.clientY;
-        scene.setPointerCapture(activePointer);
-        scene.classList.add('dragging');
-      });
 
-      scene.addEventListener('pointermove', (event) => {
-        if (event.pointerId !== activePointer) return;
-        rotationY += (event.clientX - previousX) * 0.5;
-        rotationX -= (event.clientY - previousY) * 0.5;
-        previousX = event.clientX;
-        previousY = event.clientY;
-        cube.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
-      });
+<!-- ============================================================
+     1. HERO SECTION
+============================================================ -->
+<section id="inicio" class="hero-bg min-h-screen flex items-center relative pt-16">
 
-      function stopDragging(event) {
-        if (event.pointerId !== activePointer) return;
-        activePointer = null;
-        scene.classList.remove('dragging');
+  <!-- ══ VIDEO DE CIUDAD EN LOOP (fondo fullscreen) ══
+       Usamos un video de Pixabay vía CDN de Mixkit — libre de derechos, sin anuncios.
+       Si quieres usar TU propio video: reemplaza el src del <source> con la ruta a tu archivo .mp4
+       Ejemplo: <source src="ciudad.mp4" type="video/mp4" />
+  -->
+  <video id="hero-video" autoplay muted loop playsinline preload="auto"
+         poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-highway-overpass-in-a-city-4671-large.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Overlay azul-marino sobre el video (mantiene legibilidad del texto) -->
+  <div class="hero-overlay"></div>
+
+  <!-- Patrón sutil decorativo -->
+  <div class="hero-pattern"></div>
+
+  <!-- Palabras flotantes animadas (JS las inyecta) -->
+  <div id="hero-words" aria-hidden="true" style="position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;"></div>
+
+  <!-- Orbs de color animados -->
+  <div class="hero-orb-anim" style="width:420px;height:420px;background:#1BADE4;top:-60px;right:-80px;animation-delay:0s;"></div>
+  <div class="hero-orb-anim" style="width:300px;height:300px;background:#3b82f6;bottom:-30px;left:-50px;animation-delay:3.5s;"></div>
+  <div class="hero-orb-anim" style="width:180px;height:180px;background:#E8192C;top:40%;right:24%;animation-delay:6s;"></div>
+
+  <!-- Contenido principal — z-index 10 para estar sobre todo -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative w-full" style="z-index:10;">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Columna izquierda: texto -->
+      <div class="text-white text-center md:text-left">
+        <!-- Badges — en móvil se apilan, en tablet/desktop van en fila -->
+        <div class="flex flex-col sm:flex-row sm:flex gap-2 mb-5 sm:mb-6 items-center sm:items-start md:justify-start">
+          <span class="badge text-xs sm:text-xs">🎓 Profesores universitarios</span>
+          <span class="badge text-xs sm:text-xs">🗣️ 100% Conversacional</span>
+          <span class="badge text-xs sm:text-xs">💰 Precios más bajos de LatAm</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight mb-4 sm:mb-6">
+          Aprende inglés<br>
+          <span class="text-[#1BADE4]">hablando</span> desde<br>
+          el <span class="text-[#F5A623]">primer día</span>
+        </h1>
+
+        <p class="text-white/85 text-base sm:text-xl leading-relaxed mb-6 sm:mb-8 max-w-xl mx-auto md:mx-0">
+          Clases de conversación reales con profesores de las mejores universidades de Colombia.
+          <strong class="text-white">Las más económicas de Latinoamérica</strong> y de excelente calidad.
+        </p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-stretch sm:items-center justify-center md:justify-start">
+          <a href="https://wa.me/573502412467?text=Hola%2C%20quiero%20inscribirme%20en%20Good%20Morning%20English" target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-green-600 text-white font-display font-bold text-base px-7 py-4 rounded-full transition-all duration-200 hover:scale-105 shadow-xl w-full sm:w-auto">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Inscríbete por WhatsApp
+          </a>
+          <a href="#metodo"
+             class="flex items-center justify-center gap-2 border-2 border-white/50 hover:border-white text-white font-display font-bold text-base px-7 py-4 rounded-full transition-all duration-200 hover:bg-white/10 backdrop-blur w-full sm:w-auto">
+            Conoce nuestro método ↓
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-5 sm:gap-8 mt-6 sm:mt-10 pt-5 sm:pt-8 border-t border-white/20 justify-center md:justify-start">
+          <div class="text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#F5A623]">500+</div>
+            <div class="text-white/70 text-xs sm:text-sm">Estudiantes formados</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#F5A623]">100%</div>
+            <div class="text-white/70 text-xs sm:text-sm">Clases en vivo</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#F5A623]">#1</div>
+            <div class="text-white/70 text-xs sm:text-sm">Precio en LatAm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: tarjeta con tu foto (tablet y desktop) -->
+      <div class="relative hidden md:block hero-tablet-panel">
+        <div class="contenedor-con-fondo relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
+          <!-- Floating card de clase en vivo -->
+          <div class="absolute bottom-4 left-4 right-4 bg-white/15 backdrop-blur border border-white/30 rounded-2xl p-4 text-white">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#e34e4f] rounded-full flex items-center justify-center flex-shrink-0">
+                <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">Clase en vivo ahora</div>
+                <div class="text-xs text-white/70">12 estudiantes conectados</div>
+              </div>
+              <div class="ml-auto w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -top-4 -right-4 w-24 h-24 bg-[#F5A623] rounded-full opacity-20 blur-xl"></div>
+        <div class="absolute -bottom-4 -left-4 w-20 h-20 bg-[#E8192C] rounded-full opacity-20 blur-xl"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave bottom -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0" style="z-index:10;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60">
+      <path fill="#fff" d="M0,40 C360,0 1080,60 1440,20 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
+
+  <!-- CSS de .contenedor-con-fondo (tu imagen de estudiantes) -->
+  <style>
+    .contenedor-con-fondo {
+      background-image: url('assets/images/Est felices.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      min-height: 420px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+  </style>
+</section>
+
+
+<!-- ============================================================
+     2. SOBRE NOSOTROS
+============================================================ -->
+<section id="sobre" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Image side -->
+      <div class="reveal">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl" style="min-height:380px; background: linear-gradient(135deg, #f0f9ff, #e0f2fe);">
+          <!-- PLACEHOLDER: Imagen del equipo o sede de Good Morning English -->
+         <img src="assets/images/conv.png" alt="Equipo Good Morning English" class="w-full h-full object-cover" />
+          <!-- <div class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 text-center p-8">
+            <svg width="70" height="70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" class="mb-3">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <p class="text-sm font-semibold">📸 PLACEHOLDER<br>Foto del equipo o aula</p>
+          </div> -->
+        </div>
+        <!-- FUNGEVA logo badge -->
+        <div class="mt-6 flex items-center gap-4 bg-gradient-to-r from-navy to-sky p-4 rounded-2xl text-white shadow-lg">
+          <img src="Logo_FUNGEVA.png" alt="FUNGEVA Logo" class="h-14 w-14 object-contain rounded-full border-2 border-white/30" onerror="this.style.display='none'" />
+          <div>
+            <div class="font-display font-bold text-xl">FUNGEVA</div>
+            <div class="text-white/80 text-s">Fundación Generación de Avance – Una fundación comprometida con el desarrollo de comunidades en Latinoamérica.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text side -->
+      <div class="reveal">
+        <p class="text-[#1BADE4] font-display font-bold text-sm uppercase tracking-widest mb-3">Quiénes somos</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-6">
+          Más que una academia,<br><span class="grad-text">una comunidad</span>
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-4 text-base">
+          <strong class="text-navy">Good Morning English Academy</strong> nació con una misión clara: hacer que aprender inglés sea
+          accesible, emocionante y verdaderamente útil para todos los latinoamericanos.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-4 text-base">
+          Creemos que el inglés no se aprende memorizando reglas en un libro; se aprende
+          <strong class="text-navy">hablándolo desde el primer día</strong>. Por eso diseñamos cada clase para que nuestros
+          estudiantes conversen, cometan errores, aprendan y ganen confianza en tiempo real con profesores que los
+          acompañan con paciencia y expertise universitario.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-6 text-base">
+          En convenio con <strong class="text-navy">FUNGEVA (Fundación Generación de Avance)</strong>, una organización comprometida
+          con el desarrollo de educación como opción de vida para Colombia y toda Latinoamérica.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-sky/10 border border-sky/20 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-display font-extrabold text-sky">2012</div>
+            <div class="text-sm text-gray-600">Fundación</div>
+          </div>
+          <div class="bg-red/10 border border-red/20 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-display font-extrabold text-[#E8192C]">+10 países</div>
+            <div class="text-sm text-gray-600">Estudiantes en LatAm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     3. NUESTRO MÉTODO
+============================================================ -->
+<section id="metodo" class="py-20 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="text-[#1BADE4] font-display font-bold text-sm uppercase tracking-widest mb-3">Cómo enseñamos</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-4">
+        Nuestro método: <span class="grad-text">conversación primero</span>
+      </h2>
+      <p class="text-gray-500 max-w-2xl mx-auto text-base leading-relaxed">
+        Rompemos con los esquemas tradicionales y aburridos. Cubrimos las 4 habilidades del idioma,
+        pero nuestro enfoque principal siempre es que <strong class="text-navy">hables y te comuniques desde el primer día</strong>.
+      </p>
+    </div>
+
+    <!-- Highlight banner -->
+    <div class="reveal mb-12 bg-gradient-to-r from-navy to-sky rounded-3xl p-8 text-white flex flex-col md:flex-row items-center gap-6 shadow-xl">
+      <div class="text-5xl flex-shrink-0">🎙️</div>
+      <div>
+        <h3 class="font-display font-extrabold text-xl mb-2">Clases 100% en vivo — interacción real</h3>
+        <p class="text-white/80 leading-relaxed">
+          Cada clase es con un profesor real, en tiempo real. Puedes preguntar, corregirte, reírte y crecer.
+          No hay videos pregrabados. No hay robots. Hay personas que se apasionan enseñando.
+        </p>
+      </div>
+      <a href="https://wa.me/573502412467" target="_blank" rel="noopener" class="flex-shrink-0 bg-[#F5A623] hover:bg-yellow-500 text-navy font-display font-bold px-6 py-3 rounded-full transition hover:scale-105 whitespace-nowrap">
+        Prueba una clase →
+      </a>
+    </div>
+
+    <!-- 4 Skills cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+      <!-- Speaking - highlighted -->
+      <div class="method-card bg-gradient-to-br from-navy to-sky rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute top-3 right-3 bg-[#F5A623] text-navy text-xs font-display font-bold px-2 py-1 rounded-full">Principal</div>
+        <div class="text-4xl mb-4">🗣️</div>
+        <h3 class="font-display font-bold text-lg mb-2">Hablar</h3>
+        <p class="text-white/80 text-sm leading-relaxed">Conversación real desde el primer día. Practicas situaciones cotidianas, de trabajo y viajes. Aquí está el corazón de nuestro método.</p>
+      </div>
+
+      <div class="method-card bg-white rounded-3xl p-6 shadow border border-gray-100">
+        <div class="w-12 h-12 bg-sky/10 rounded-2xl flex items-center justify-center mb-4 text-2xl">👂</div>
+        <h3 class="font-display font-bold text-lg text-navy mb-2">Escuchar</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Entrenas tu oído con acentos reales, materiales auténticos y la voz viva de tus profesores. Sin audios robotizados.</p>
+      </div>
+
+      <div class="method-card bg-white rounded-3xl p-6 shadow border border-gray-100">
+        <div class="w-12 h-12 bg-sky/10 rounded-2xl flex items-center justify-center mb-4 text-2xl">📖</div>
+        <h3 class="font-display font-bold text-lg text-navy mb-2">Leer</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Textos reales y contextuales. Noticias, correos, diálogos. Aprendes vocabulario útil en contexto, no listas interminables.</p>
+      </div>
+
+      <div class="method-card bg-white rounded-3xl p-6 shadow border border-gray-100">
+        <div class="w-12 h-12 bg-sky/10 rounded-2xl flex items-center justify-center mb-4 text-2xl">✍️</div>
+        <h3 class="font-display font-bold text-lg text-navy mb-2">Escribir</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Chats, correos, mensajes de trabajo. Escribir te consolida la gramática sin que sientas que estás en un examen aburrido.</p>
+      </div>
+    </div>
+
+    <!-- Method steps -->
+    <div class="mt-16 reveal">
+      <h3 class="font-display font-extrabold text-2xl text-navy text-center mb-8">¿Cómo funciona paso a paso?</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow border border-gray-100">
+          <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-display font-bold flex-shrink-0">1</div>
+          <div>
+            <h4 class="font-display font-bold text-navy mb-1">Evaluación inicial gratuita</h4>
+            <p class="text-gray-500 text-sm">Te hacemos una pequeña conversación para conocer tu nivel actual y diseñar tu ruta personalizada.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow border border-gray-100">
+          <div class="w-10 h-10 bg-sky rounded-full flex items-center justify-center text-white font-display font-bold flex-shrink-0">2</div>
+          <div>
+            <h4 class="font-display font-bold text-navy mb-1">Clases en vivo con tu profe</h4>
+            <p class="text-gray-500 text-sm">Sesiones interactivas donde hablas desde el minuto uno. Tu profe te corrige con amabilidad en tiempo real.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow border border-gray-100">
+          <div class="w-10 h-10 bg-[#F5A623] rounded-full flex items-center justify-center text-white font-display font-bold flex-shrink-0">3</div>
+          <div>
+            <h4 class="font-display font-bold text-navy mb-1">Progreso medible</h4>
+            <p class="text-gray-500 text-sm">Cada mes evalúas tu avance. Verás cómo tu fluidez y confianza crecen de manera visible y emocionante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     4. PROFESORES
+============================================================ -->
+<section id="profesores" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="text-[#1BADE4] font-display font-bold text-sm uppercase tracking-widest mb-3">El equipo docente</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-4">
+        Profesores de las mejores<br><span class="grad-text">universidades de Colombia</span>
+      </h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Rigurosa formación académica + pasión por enseñar. Así son nuestros profesores.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+      <!-- Teacher 1 -->
+      <div class="teacher-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+        <div class="h-48 bg-gradient-to-br from-sky/20 to-navy/20 flex items-center justify-center relative">
+          <!-- PLACEHOLDER: Foto del profesor 1 -->
+          <img src="assets/images/Prof ana maria.png" alt="foto del profesor 1" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <span class="univ-badge mb-3">Universidad Pedagógica</span>
+          <h3 class="font-display font-bold text-navy text-base mt-2">Prof. Ana María Torres</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">"Enseñar inglés es abrir una puerta al mundo. Lo hago con el corazón."</p>
+
+        </div>
+      </div>
+
+      <!-- Teacher 2 -->
+      <div class="teacher-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+        <div class="h-48 bg-gradient-to-br from-red/10 to-navy/20 flex items-center justify-center relative">
+          <!-- PLACEHOLDER: Foto del profesor 2 -->
+          <img src="assets/images/Prof. Carlos Restrepo.png" alt="foto del profesor 2" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <span class="univ-badge mb-3">Universidad Nacional</span>
+          <h3 class="font-display font-bold text-navy text-base mt-2">Prof. Carlos Restrepo</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">"La conversación es la llave. Aquí no se memoriza, se vive el idioma."</p>
+
+        </div>
+      </div>
+
+      <!-- Teacher 3 -->
+      <div class="teacher-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+        <div class="h-48 bg-gradient-to-br from-gold/20 to-sky/20 flex items-center justify-center relative">
+          <!-- PLACEHOLDER: Foto del profesor 3 -->
+          <img src="assets/images/Valentina G.png" alt="foto del profesor 3" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <span class="univ-badge mb-3">Universidad La salle</span>
+          <h3 class="font-display font-bold text-navy text-base mt-2">Prof. Valentina Gómez</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">"Cada clase es una aventura nueva. Me encanta ver a mis estudiantes brillar."</p>
+        </div>
+      </div>
+
+      <!-- Teacher 4 -->
+      <div class="teacher-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-md">
+        <div class="h-48 bg-gradient-to-br from-sky/10 to-red/10 flex items-center justify-center relative">
+           <img src="assets/images/Sergio M.png" alt="foto del profesor 4" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <span class="univ-badge mb-3">Universidad Javeriana</span>
+          <h3 class="font-display font-bold text-navy text-base mt-2">Prof. Sergio Martínez</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">"Aprendo de mis estudiantes tanto como ellos de mí. Eso es lo mágico."</p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     5. ¿POR QUÉ NOSOTROS?
+============================================================ -->
+<section id="porque" class="py-20 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="text-[#1BADE4] font-display font-bold text-sm uppercase tracking-widest mb-3">La diferencia real</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-4">
+        ¿Por qué <span class="grad-text">Good Morning English</span>?
+      </h2>
+      <p class="text-gray-500 max-w-xl mx-auto">La fórmula que no habías encontrado antes: calidad universitaria + precio accesible + enfoque conversacional.</p>
+    </div>
+
+    <!-- 3 Feature cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-16 reveal">
+
+      <div class="method-card bg-gradient-to-br from-navy to-sky rounded-3xl p-8 text-white shadow-xl">
+        <div class="text-5xl mb-5">💸</div>
+        <h3 class="font-display font-bold text-xl mb-3">Las clases más económicas de toda Latinoamérica</h3>
+        <p class="text-white/80 text-sm leading-relaxed">Creemos que aprender inglés no debería ser un privilegio. Nuestras tarifas son las más bajas del mercado sin sacrificar un ápice de calidad.</p>
+      </div>
+
+      <div class="method-card bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+        <div class="text-5xl mb-5">🏛️</div>
+        <h3 class="font-display font-bold text-xl text-navy mb-3">Calidad universitaria garantizada</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Todos nuestros profesores son egresados o docentes de las mejores universidades de Colombia. Rigor académico real, trato humano siempre.</p>
+      </div>
+
+      <div class="method-card bg-gradient-to-br from-[#f0cd75] to-[#a2f075] rounded-3xl p-8 text-white shadow-xl">
+        <div class="text-5xl mb-5">🗣️</div>
+        <h3 class="font-display font-bold text-xl mb-3">Enfoque 100% conversacional</h3>
+        <p class="text-[#1f294d]/80 text-sm leading-relaxed">Sin lecciones aburridas. Sin gramática interminable. Hablas desde el día uno y cada clase te da más confianza para enfrentar el mundo en inglés.</p>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="reveal max-w-3xl mx-auto">
+      <h3 class="font-display font-bold text-xl text-navy text-center mb-6">Nosotros vs. la competencia</h3>
+      <div class="bg-white rounded-3xl shadow overflow-hidden border border-black-300">
+        <div class="grid grid-cols-3 bg-navy text-white text-center font-display font-bold text-sm py-4">
+          <div>Aspecto</div>
+          <div class="text-[#F5A623]">✨Good Morning English✨</div>
+          <div class="text-gray-400">Otras academias</div>
+        </div>
+        <div class="divide-y divide-black-100">
+          <div class="compare-row grid grid-cols-3 text-center text-sm py-3 px-4">
+            <div class="text-left font-semibold text-gray-700">Precio mensual</div>
+            <div class="text-green-600 font-bold">El más bajo de LatAm 🏆</div>
+            <div class="text-gray-400">$50 – $200 USD/mes</div>
+          </div>
+          <div class="compare-row grid grid-cols-3 text-center text-sm py-3 px-4">
+            <div class="text-left font-semibold text-gray-700">Clases en vivo</div>
+            <div class="text-green-600 font-bold">✅ Siempre</div>
+            <div class="text-gray-400">A veces / grabadas</div>
+          </div>
+          <div class="compare-row grid grid-cols-3 text-center text-sm py-3 px-4">
+            <div class="text-left font-semibold text-gray-700">Conversación desde el día 1</div>
+            <div class="text-green-600 font-bold">✅ Sí</div>
+            <div class="text-gray-400">❌ Semanas después</div>
+          </div>
+          <div class="compare-row grid grid-cols-3 text-center text-sm py-3 px-4">
+            <div class="text-left font-semibold text-gray-700">Profesores universitarios</div>
+            <div class="text-green-600 font-bold">✅ 100%</div>
+            <div class="text-gray-400">No siempre</div>
+          </div>
+          <div class="compare-row grid grid-cols-3 text-center text-sm py-3 px-4">
+            <div class="text-left font-semibold text-gray-700">Atención personalizada</div>
+            <div class="text-green-600 font-bold">✅ Grupos pequeños</div>
+            <div class="text-gray-400">Grupos grandes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     6. TESTIMONIOS
+============================================================ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="text-[#1BADE4] font-display font-bold text-sm uppercase tracking-widest mb-3">Voces de nuestra comunidad</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-4">Lo que dicen nuestros <span class="grad-text">estudiantes</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+      <div class="testi-card bg-cream border border-sky/20 rounded-3xl p-6 shadow-sm">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"En otras academias pagaba el triple y nunca podía hablar con fluidez. Aquí, en dos meses ya me defiendo en entrevistas laborales en inglés. ¡Increíble!"</p>
+        <div class="flex items-center gap-3">
+          <!-- PLACEHOLDER: Foto testimonio 1 -->
+          <div class="w-10 h-10 bg-gradient-to-br from-sky to-navy rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">LM</div>
+          <div>
+            <div class="font-display font-bold text-navy text-sm">Laura Morales</div>
+            <div class="text-gray-400 text-xs">Bogotá, Colombia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-cream border border-sky/20 rounded-3xl p-6 shadow-sm">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"El precio no tiene competencia y la calidad es brutal. Los profes son súper pacientes y las clases se sienten como charlas con amigos. Muy recomendado."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-red to-gold rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">JP</div>
+          <div>
+            <div class="font-display font-bold text-navy text-sm">Jorge Pérez</div>
+            <div class="text-gray-400 text-xs">Bucaramanga, Colombia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-cream border border-sky/20 rounded-3xl p-6 shadow-sm">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"Tenía pánico de hablar inglés en público. Ahora doy presentaciones en mi empresa y viajé a Canadá sin miedo. Good Morning English cambió mi carrera."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-navy to-sky rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">SR</div>
+          <div>
+            <div class="font-display font-bold text-navy text-sm">Sofía Ramírez</div>
+            <div class="text-gray-400 text-xs">Quito, Ecuador</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-cream border border-sky/20 rounded-3xl p-6 shadow-sm">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"Lo que más me gusta es que el profe te escucha y adapta la clase a lo que necesitas. No es una clase masiva y fría. Es cercano, personalizado y muy efectivo."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-gold to-red rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AC</div>
+          <div>
+            <div class="font-display font-bold text-navy text-sm">Andrés Castro</div>
+            <div class="text-gray-400 text-xs">cali, Colombia</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     7. CONTACTO & FORMULARIO
+============================================================ -->
+<section id="contacto" class="py-20 bg-gradient-to-br from-navy via-sky-deeper to-navy">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+
+      <!-- Left: Info -->
+      <div class="text-white reveal">
+        <p class="text-[#1BADE4] font-display font-bold text-sm uppercase tracking-widest mb-3">Hablemos</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mb-6">
+          ¿Listo para empezar? <br><span class="text-[#F5A623]">Da el primer paso.</span>
+        </h2>
+        <p class="text-white/80 leading-relaxed mb-8">
+          Escríbenos ahora mismo por WhatsApp o completa el formulario y te contactamos nosotros. Sin compromisos, sin letra pequeña. Solo ganas de enseñarte inglés de verdad.
+        </p>
+
+        <!-- Contact info -->
+        <div class="space-y-4 mb-8">
+          <a href="https://wa.me/573502412467" target="_blank" rel="noopener" class="flex items-center gap-4 group">
+            <div class="w-12 h-12 bg-[#25D366] rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition">
+              <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-bold">+57 350 241 2467</div>
+              <div class="text-white/60 text-sm">WhatsApp · Lunes a Sábado</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Big WA button -->
+        <a href="https://wa.me/573502412467?text=Hola%2C%20quiero%20inscribirme%20en%20Good%20Morning%20English" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-green-600 text-white font-display font-bold text-lg px-8 py-5 rounded-full transition-all duration-200 hover:scale-105 shadow-xl">
+          <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="reveal">
+        <div class="bg-white rounded-3xl p-8 shadow-2xl">
+          <h3 class="font-display font-bold text-xl text-navy mb-6">📋 Déjanos tus datos</h3>
+          <div id="form-success" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-2xl p-6 text-center">
+            <div class="text-4xl mb-3">🎉</div>
+            <h4 class="font-display font-bold text-lg mb-1">¡Listo! Recibimos tu información.</h4>
+            <p class="text-sm">Nos pondremos en contacto muy pronto. También puedes escribirnos por WhatsApp para una respuesta inmediata.</p>
+            <a href="https://wa.me/573502412467" target="_blank" rel="noopener" class="mt-4 inline-block bg-[#25D366] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-green-600 transition">Ir a WhatsApp →</a>
+          </div>
+          <div id="contact-form">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre completo *</label>
+                <input id="f-name" type="text" class="form-input" placeholder="Tu nombre" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Correo electrónico *</label>
+                <input id="f-email" type="email" class="form-input" placeholder="tu@correo.com" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Teléfono / WhatsApp *</label>
+                <input id="f-phone" type="tel" class="form-input" placeholder="+57 300 000 0000" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nivel de interés *</label>
+                <select id="f-level" class="form-input bg-white">
+                  <option value="">Selecciona tu nivel actual</option>
+                  <option>Principiante (no sé nada)</option>
+                  <option>Básico (conozco algo)</option>
+                  <option>Intermedio (me defiendo un poco)</option>
+                  <option>Avanzado (quiero perfeccionar)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Mensaje (opcional)</label>
+                <textarea id="f-msg" class="form-input resize-none" rows="3" placeholder="¿Tienes alguna pregunta o meta específica?"></textarea>
+              </div>
+              <div id="form-error" class="hidden text-red-600 text-sm font-semibold"></div>
+              <button onclick="submitForm()" class="w-full bg-gradient-to-r from-navy to-sky hover:from-sky-dark hover:to-navy text-white font-display font-bold text-base py-4 rounded-2xl transition-all duration-200 hover:scale-[1.02] shadow-lg">
+                Enviar información → ¡Quiero aprender inglés!
+              </button>
+              <p class="text-gray-400 text-xs text-center">Al enviar aceptas nuestra <a href="tyc.html" class="underline hover:text-navy">Política de Privacidad</a>. No spam, prometido.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="bg-[#060e1c] text-white">
+  <!-- Main footer -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="assets/images/Logo GME PNG.png" alt="Good Morning English" class="h-12 w-auto object-contain" onerror="this.style.display='none'" />
+          <div>
+            <div class="font-display font-extrabold text-lg leading-tight">Good Morning English</div>
+            <div class="text-gray-400 text-xs">Academia de Inglés · Latinoamérica</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-5">
+          <div class="text-gray-400 text-s">· Bogotá - Colombia · </div>
+          <div class="text-gray-400 text-s">· cr 48 # 59 c 72 sur ·</div>
+          <div class="text-gray-400 text-s">· Teléfono: +57 3502412467 ·</div>
+          <div class="text-gray-400 text-s">· correo: soporte@academygme.com</div>
+                  </p>
+        <!-- Social icons large -->
+        <div class="flex gap-4">
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@good.morning.engl" target="_blank" rel="noopener"
+             class="w-11 h-11 bg-white/10 hover:bg-[#1BADE4] rounded-xl flex items-center justify-center transition-all hover:scale-110">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@GoodMorningEnglishp" target="_blank" rel="noopener"
+             class="w-11 h-11 bg-white/10 hover:bg-[#FF0000] rounded-xl flex items-center justify-center transition-all hover:scale-110">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/goodmorning.english/" target="_blank" rel="noopener"
+             class="w-11 h-11 bg-white/10 hover:bg-gradient-to-br rounded-xl flex items-center justify-center transition-all hover:scale-110"
+             style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;"
+             onmouseenter="this.style.background='linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)'"
+             onmouseleave="this.style.background='rgba(255,255,255,0.1)'">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-display font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Navegación</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="#sobre" class="hover:text-white transition">Sobre Nosotros</a></li>
+          <li><a href="#metodo" class="hover:text-white transition">Nuestro Método</a></li>
+          <li><a href="#profesores" class="hover:text-white transition">Profesores</a></li>
+          <li><a href="#porque" class="hover:text-white transition">¿Por qué nosotros?</a></li>
+          <li><a href="#contacto" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal & Contact -->
+      <div >
+        <h4 class="font-display font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Legal</h4>
+        <ul class="space-y-2 text-sm text-gray-400 mb-6">
+          <li><a href="tyc.html" target="_blank" class="hover:text-white transition">Política de Privacidad</a></li>
+          <li><a href="tyc.html#terminos" target="_blank" class="hover:text-white transition">Términos y Condiciones</a></li>
+        </ul>
+        <h4 class="font-display font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">En convenio con</h4>
+        <div class="flex items-center gap-3">
+          <img src="Logo_FUNGEVA.png" alt="FUNGEVA" class="h-10 w-10 object-contain rounded-full border border-white/20" onerror="this.style.display='none'" />
+          <span class="text-gray-400 text-xs">FUNGEVA<br>Fundación Generación de Avance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Políticas modals triggers line -->
+  <div class="border-t border-white/10 py-6 text-center">
+    <p class="text-gray-500 text-sm">© 2026 Good Morning English Academy · Todos los derechos reservados · Convenio <strong class="text-gray-400">FUNGEVA</strong></p>
+  </div>
+</footer>
+
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // --- Navbar scroll behavior ---
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+      navbar.style.background = '';
+    }
+  });
+  // Initial state: transparent over hero
+  navbar.style.background = 'transparent';
+
+  // --- Mobile menu ---
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // --- Scroll reveal ---
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
       }
-      scene.addEventListener('pointerup', stopDragging);
-      scene.addEventListener('pointercancel', stopDragging);
-      scene.addEventListener('lostpointercapture', stopDragging);
     });
-  </script>
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ══════════════════════════════════════════════════════════════
+  // INTEGRACIÓN CON GOOGLE SHEETS
+  // ══════════════════════════════════════════════════════════════
+  // INSTRUCCIONES PARA ACTIVAR (solo se hace una vez):
+  //
+  // PASO 1: Ve a https://docs.google.com/spreadsheets y crea una hoja nueva.
+  //         En la fila 1 pon estos encabezados exactos (una por columna):
+  //         Fecha | Nombre | Correo | Teléfono | Nivel | Mensaje
+  //
+  // PASO 2: Con la hoja abierta, ve al menú: Extensiones → Apps Script
+  //         Borra todo el código que aparece y pega el código del archivo
+  //         "google-apps-script.js" que viene junto a este HTML.
+  //
+  // PASO 3: En Apps Script, haz clic en "Implementar" → "Nueva implementación"
+  //         · Tipo: Aplicación web
+  //         · Ejecutar como: Yo (tu cuenta de Google)
+  //         · Quién tiene acceso: Cualquier usuario
+  //         Haz clic en "Implementar" y copia la URL que te da.
+  //
+  // PASO 4: Reemplaza el texto TU_URL_DE_APPS_SCRIPT_AQUI de abajo
+  //         con esa URL. Guarda el archivo. ¡Listo!
+  // ══════════════════════════════════════════════════════════════
+
+  const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwzxBdmwsFRyYqL4okuFN-PF5VZlFkMD0UArykKT57z9CJu8EHcSLveK12doI9gWjgp/exec';
+
+  function submitForm() {
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const level = document.getElementById('f-level').value;
+    const msg   = document.getElementById('f-msg').value.trim();
+    const errEl = document.getElementById('form-error');
+    const btn   = document.querySelector('#contact-form button');
+
+    // Validaciones
+    if (!name || !email || !phone || !level) {
+      errEl.textContent = '⚠️ Por favor completa todos los campos obligatorios.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      errEl.textContent = '⚠️ Ingresa un correo electrónico válido.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    errEl.classList.add('hidden');
+
+    // Estado de carga en el botón
+    const originalText = btn.textContent;
+    btn.textContent = '⏳ Enviando...';
+    btn.disabled = true;
+
+    // Si aún no has configurado la URL, solo muestra éxito (modo demo)
+    if (SHEETS_URL === 'TU_URL_DE_APPS_SCRIPT_AQUI') {
+      setTimeout(() => {
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('form-success').classList.remove('hidden');
+      }, 800);
+      return;
+    }
+
+    // Envío real a Google Sheets
+    const payload = { nombre: name, correo: email, telefono: phone, nivel: level, mensaje: msg };
+
+    fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors', // necesario para Apps Script web apps
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      // no-cors no devuelve respuesta legible, pero si no lanza error es exitoso
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('form-success').classList.remove('hidden');
+    })
+    .catch(() => {
+      errEl.textContent = '⚠️ Hubo un problema al enviar. Por favor escríbenos por WhatsApp.';
+      errEl.classList.remove('hidden');
+      btn.textContent = originalText;
+      btn.disabled = false;
+    });
+  }
+
+  // ── Palabras flotantes animadas en el Hero ──
+  (function () {
+    var words = [
+      'Hello!', 'Good morning!', 'How are you?', 'Speak English',
+      'Practice!', 'Conversation', 'Fluency', "Let's talk!",
+      'Nice to meet you', 'Tell me more', 'What do you think?',
+      'I understand', 'Could you repeat?', 'English', 'Learning',
+      'Thank you!', 'Of course!', 'Absolutely!', "Let's go!", 'Yes!',
+      'Good job!', 'Keep going!', 'You can do it!', 'Amazing!'
+    ];
+    var sizes = [16, 20, 24, 30, 36, 42];
+    var container = document.getElementById('hero-words');
+    if (!container) return;
+
+    function spawn() {
+      var el = document.createElement('div');
+      el.className = 'float-word';
+      el.textContent = words[Math.floor(Math.random() * words.length)];
+      el.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)] + 'px';
+      el.style.left = (Math.random() * 88) + '%';
+      var dur = 13 + Math.random() * 14;
+      el.style.animationDuration = dur + 's';
+      container.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dur * 1000);
+    }
+
+    // Arranca con 10 palabras escalonadas para que el fondo no esté vacío al inicio
+    for (var i = 0; i < 10; i++) { (function(delay){ setTimeout(spawn, delay); })(i * 1400); }
+    // Luego sigue generando de forma continua
+    setInterval(spawn, 2000);
+  })();
+</script>
+
+<!-- ============================================================
+     PLACEHOLDERS TO REPLACE — READ BEFORE PUBLISHING
+     ================================================================
+
+     📸 IMÁGENES (busca los comentarios "PLACEHOLDER" en el código):
+     1. HERO IMAGE: En la sección Hero, reemplaza el <div> gris con:
+        <img src="hero-estudiantes.jpg" alt="Estudiantes conversando" class="w-full h-full object-cover" />
+        Usa una foto real de estudiantes en clase o conversando felices.
+
+     2. SOBRE NOSOTROS: Reemplaza el <div> gris con foto del equipo o del aula:
+        <img src="equipo.jpg" alt="Equipo Good Morning English" class="w-full h-full object-cover" />
+
+     3. PROFESORES (4 tarjetas): Reemplaza cada <div> gris de foto con:
+        <img src="profesor-1.jpg" alt="Prof. Ana María Torres" class="w-full h-full object-cover" />
+        (y así para profesores 2, 3 y 4)
+
+     4. TESTIMONIOS: Los avatares con iniciales pueden mantenerse o reemplazarse con fotos reales.
+
+     🔗 FORMULARIO:
+     5. Si quieres que el formulario envíe correos reales, crea cuenta en https://formspree.io,
+        obtén tu Form ID y descomenta el fetch en la función submitForm() reemplazando YOUR_FORM_ID.
+
+     ✅ DATOS REALES YA INCLUIDOS:
+     - WhatsApp: +573502412467 ✓
+     - TikTok: https://www.tiktok.com/@good.morning.engl ✓
+     - YouTube: https://www.youtube.com/@GoodMorningEnglishp ✓
+     - Instagram: https://www.instagram.com/goodmorning.english/ ✓
+     - Logos: Good Morning English (unnamed.jpg) y FUNGEVA (Logo_FUNGEVA.png) ✓
+
+     🚀 PARA SUBIR A NETLIFY/VERCEL:
+     - Sube este index.html junto con las imágenes (unnamed.jpg, Logo_FUNGEVA.png)
+       y cualquier imagen adicional que hayas añadido a la misma carpeta.
+     - No se necesita build step — es HTML puro con Tailwind CDN.
+
+================================================================ -->
 </body>
 </html>

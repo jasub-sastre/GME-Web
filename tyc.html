@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Morning English – Academia de Inglés</title>
+  <meta name="description" content="Aprende inglés hablando desde el primer día. Clases de conversación con profesores de las mejores universidades de Colombia. Los precios más económicos de Latinoamérica." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito:wght@400;600;700&family=Bebas+Neue&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/images/Logo GME PNG.png" type="image/png" sizes="40x40">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sky:    { DEFAULT: '#1BADE4', dark: '#0e7fc0', deeper: '#0a5a8a' },
+            navy:   { DEFAULT: '#0D2C54', light: '#1a3f73' },
+            red:    { DEFAULT: '#E8192C', dark: '#b3101f' },
+            gold:   { DEFAULT: '#F5A623' },
+            cream:  { DEFAULT: '#F7FBFF' },
+          },
+          fontFamily: {
+            display: ['Sora', 'sans-serif'],
+            body:    ['Nunito', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Sora', sans-serif; }
+
+    /* Navbar glass */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { background: rgba(13,44,84,0.97); backdrop-filter: blur(12px); box-shadow: 0 2px 24px rgba(0,0,0,0.18); }
+
+    /* Hero — contenedor base */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+      background: #0D2C54; /* fallback si el video no carga */
+    }
+
+    /* Video de fondo fullscreen */
+    #hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Overlay oscuro-azulado encima del video para que el texto se lea bien */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        135deg,
+        rgba(13, 44, 84, 0.82) 0%,
+        rgba(14, 127, 192, 0.70) 50%,
+        rgba(27, 173, 228, 0.60) 100%
+      );
+    }
+
+    /* Patrón sutil encima del overlay */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Orb animados encima del overlay */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: 3;
+    }
+
+    /* Badge pill */
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 6px 16px; font-size: 0.8rem; color: #fff; backdrop-filter: blur(4px); }
+
+    /* Method card */
+    .method-card { transition: transform 0.25s, box-shadow 0.25s; }
+    .method-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(27,173,228,0.18); }
+
+    /* Teacher card */
+    .teacher-card { transition: transform 0.25s, box-shadow 0.25s; }
+    .teacher-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(13,44,84,0.14); }
+
+    /* Testimonial card */
+    .testi-card { transition: transform 0.25s; }
+    .testi-card:hover { transform: translateY(-4px); }
+
+    /* WhatsApp float */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; }
+    .wa-float a {
+      display: flex; align-items: center; gap: 10px;
+      background: #25D366; color: #fff;
+      border-radius: 999px; padding: 14px 22px;
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: waggle 3s ease-in-out infinite;
+    }
+    .wa-float a:hover { transform: scale(1.06); box-shadow: 0 10px 32px rgba(37,211,102,0.6); }
+    @keyframes waggle { 0%,100%{transform:rotate(0deg)} 20%{transform:rotate(-6deg)} 40%{transform:rotate(6deg)} 60%{transform:rotate(-3deg)} 80%{transform:rotate(3deg)} }
+
+    /* Section divider wave */
+    .wave-divider svg { display: block; }
+
+    /* Underline accent */
+    .accent-underline { position: relative; display: inline-block; }
+    .accent-underline::after { content:''; position: absolute; left:0; bottom:-4px; width:100%; height:4px; background: linear-gradient(90deg, #E8192C, #1BADE4); border-radius: 2px; }
+
+    /* Form inputs */
+    .form-input { width: 100%; border: 2px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; font-family: 'Nunito', sans-serif; font-size: 1rem; transition: border 0.2s, box-shadow 0.2s; outline: none; }
+    .form-input:focus { border-color: #1BADE4; box-shadow: 0 0 0 3px rgba(27,173,228,0.15); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Hamburger */
+    #mobile-menu { transition: max-height 0.35s ease, opacity 0.3s; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+
+    /* Compare table */
+    .compare-row:nth-child(even) { background: #f0f9ff; }
+
+    /* Stars */
+    .stars { color: #F5A623; }
+
+    /* Gradient text */
+    .grad-text { background: linear-gradient(90deg, #1BADE4, #0D2C54); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .grad-text-red { background: linear-gradient(90deg, #E8192C, #F5A623); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Floating label badge on teacher */
+    .univ-badge { font-size: 0.72rem; background: linear-gradient(135deg,#0D2C54,#1BADE4); color:#fff; border-radius: 6px; padding: 3px 10px; display: inline-block; }
+
+    /* ── HERO animated background ── */
+    /* Orbs animados */
+    .hero-orb-anim {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      z-index: 3;
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(0px) scale(1);    opacity: 0.18; }
+      50%      { transform: translateY(-26px) scale(1.10); opacity: 0.26; }
+    }
+
+    /* Palabras flotantes — encima del video y overlay */
+    .float-word {
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+      color: rgba(255,255,255,0.07);
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      white-space: nowrap;
+      animation: wordRise linear infinite;
+    }
+    @keyframes wordRise {
+      0%   { transform: translateY(108vh) rotate(-7deg); opacity: 0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 1; }
+      100% { transform: translateY(-110px) rotate(-7deg); opacity: 0; }
+    }
+
+    /* Panel derecho visible en tablet */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero-tablet-panel { display: block !important; }
+    }
+
+    /* ═══ MÓVIL — hero completamente optimizado ═══ */
+    @media (max-width: 767px) {
+
+      /* El hero ocupa la pantalla pero no más */
+      .hero-bg { min-height: 100svh; }
+
+      /* Quitar padding excesivo en móvil */
+      #inicio > div { padding-top: 4rem !important; padding-bottom: 5rem !important; }
+
+      /* Una sola columna centrada */
+      #inicio .grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0 !important;
+      }
+
+      /* Badges: uno por línea en móvil pequeño, flex-wrap en más grande */
+      #inicio .flex.gap-2.mb-6 {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 6px !important;
+      }
+
+      /* Título más compacto en móvil */
+      #inicio h1 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1rem !important;
+      }
+
+      /* Párrafo más corto */
+      #inicio p.text-lg {
+        font-size: 0.95rem !important;
+        margin-bottom: 1.25rem !important;
+      }
+
+      /* Botones apilados, ancho completo */
+      #inicio .flex.flex-wrap.gap-4 {
+        flex-direction: column !important;
+        width: 100% !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      #inicio .flex.flex-wrap.gap-4 a {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 14px 20px !important;
+        font-size: 0.9rem !important;
+      }
+
+      /* Stats centradas y más compactas */
+      #inicio .flex.flex-wrap.gap-8 {
+        justify-content: center !important;
+        gap: 1.5rem !important;
+        margin-top: 1.5rem !important;
+        padding-top: 1rem !important;
+      }
+      #inicio .flex.flex-wrap.gap-8 > div {
+        text-align: center !important;
+      }
+      #inicio .font-extrabold.text-3xl {
+        font-size: 1.75rem !important;
+      }
+
+      /* Ocultar columna derecha (imagen) en móvil */
+      .hero-tablet-panel { display: none !important; }
+
+      /* Botón flotante de WA más pequeño en móvil */
+      .wa-float { bottom: 16px !important; right: 16px !important; }
+      .wa-float a { padding: 12px 16px !important; font-size: 0.8rem !important; }
+    }
+
+    /* ═══ TABLET — ajuste fino ═══ */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero-tablet-panel { display: block !important; }
+      #inicio h1 { font-size: 2.5rem !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+<!-- ============================================================
+     FLOATING WHATSAPP BUTTON
+============================================================ -->
+<div class="wa-float">
+  <a href="https://wa.me/573502412467?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Good%20Morning%20English" target="_blank" rel="noopener">
+    <!-- WhatsApp icon -->
+    <svg width="24" height="24" fill="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>¡Escríbenos!</span>
+  </a>
+</div>
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <!-- PLACEHOLDER: Reemplaza esta imagen con tu logo real -->
+        <img src="assets/images/GME min.png" alt="Good Morning English Logo" class="h-10 w-auto object-contain drop-shadow" onerror="this.style.display='none'" />
+        <span class="hidden sm:block leading-tight">
+          <span style="font-family:'Bebas Neue','Arial Narrow',sans-serif;font-size:1.25rem;letter-spacing:0.07em;color:#ffffff;line-height:1;display:block;">Good Morning</span>
+          <span style="font-family:'Dancing Script',cursive;font-weight:700;font-size:1.4rem;color:#e34e4f;line-height:1;display:block;">English</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden lg:flex items-center gap-6 text-white font-body font-semibold text-sm">
+        <li><a href="index.html" class="hover:text-[#1BADE4] transition">Inicio</a></li>
+        <li><a href="index.html" class="hover:text-[#1BADE4] transition">Sobre Nosotros</a></li>
+        <li><a href="index.html" class="hover:text-[#1BADE4] transition">Nuestro Método</a></li>
+        <li><a href="index.html" class="hover:text-[#1BADE4] transition">Profesores</a></li>
+        <li><a href="index.html" class="hover:text-[#1BADE4] transition">¿Por qué nosotros?</a></li>
+        <li><a href="index.html" class="hover:text-[#1BADE4] transition">Contacto</a></li>
+      </ul>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <!-- Social Icons -->
+        <div class="hidden lg:flex items-center gap-2">
+          <a href="https://www.tiktok.com/@good.morning.engl" target="_blank" rel="noopener" class="text-white hover:text-[#1BADE4] transition p-1" title="TikTok">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@GoodMorningEnglishp" target="_blank" rel="noopener" class="text-white hover:text-red transition p-1" title="YouTube">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/goodmorning.english/" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition p-1" title="Instagram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="https://wa.me/573502412467?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Good%20Morning%20English" target="_blank" rel="noopener"
+           class="hidden sm:flex items-center gap-2 bg-[#E8192C] hover:bg-red-dark text-white font-display font-bold text-sm px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 shadow-lg">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Habla con nosotros
+        </a>
+
+        <!-- Hamburger -->
+        <button id="hamburger" class="lg:hidden text-white p-2 focus:outline-none" aria-label="Menú">
+          <svg id="ham-icon" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="lg:hidden bg-navy rounded-b-2xl px-4 pb-4">
+      <ul class="flex flex-col gap-3 pt-3 text-white font-body font-semibold">
+        <li><a href="#inicio" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Inicio</a></li>
+        <li><a href="#sobre" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Sobre Nosotros</a></li>
+        <li><a href="#metodo" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Nuestro Método</a></li>
+        <li><a href="#profesores" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Profesores</a></li>
+        <li><a href="#porque" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">¿Por qué nosotros?</a></li>
+        <li><a href="#contacto" class="block py-2 px-3 hover:bg-white/10 rounded-lg" onclick="closeMobile()">Contacto</a></li>
+      </ul>
+      <div class="flex gap-4 mt-4 pt-3 border-t border-white/10">
+        <a href="https://www.tiktok.com/@good.morning.engl" target="_blank" rel="noopener" class="text-white hover:text-[#1BADE4]">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@GoodMorningEnglishp" target="_blank" rel="noopener" class="text-white hover:text-red-500">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/goodmorning.english/" target="_blank" rel="noopener" class="text-white hover:text-pink-400">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://wa.me/573502412467" target="_blank" rel="noopener" class="ml-auto flex items-center gap-2 bg-green-500 text-white text-sm font-bold px-4 py-2 rounded-full">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+<!-- ============================================================
+     POLÍTICA DE PRIVACIDAD (Modal/Section)
+============================================================ -->
+<div id="privacidad" class="bg-gray-50 border-t border-gray-200 py-14">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display font-extrabold text-2xl text-navy mb-10 mt-16">🔒 Política de Privacidad</h2>
+    <div class="prose prose-sm text-gray-600 space-y-4">
+      <p><strong class="text-navy">Última actualización:</strong> Enero 2026</p>
+      <p style="color: #0D2C54;">En <strong>Good Morning English Academy</strong> (en adelante, "la Academia"), en convenio con <strong>FUNGEVA</strong> – <i>Fundación Generación de Avance</i>, respetamos y protegemos la privacidad de nuestros usuarios y estudiantes. Esta política describe cómo recopilamos, usamos y protegemos su información personal.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">1. Información que recopilamos</h3>
+      <p>Recopilamos información que usted nos proporciona voluntariamente al completar formularios de contacto o inscripción en nuestro sitio web, incluyendo: nombre completo, correo electrónico, número de teléfono y nivel de interés en el aprendizaje del inglés.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">2. Uso de la información</h3>
+      <p>La información recopilada se utiliza exclusivamente para: (a) contactar al usuario en respuesta a sus consultas, (b) proporcionar información sobre nuestros servicios educativos, (c) gestionar inscripciones y el proceso de enseñanza, y (d) mejorar nuestros servicios. No vendemos, alquilamos ni compartimos su información personal con terceros para fines comerciales.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">3. Comunicaciones por WhatsApp</h3>
+      <p>Al facilitar su número de teléfono, usted consiente recibir comunicaciones relacionadas con nuestros servicios educativos a través de WhatsApp. Puede solicitar la baja de estas comunicaciones en cualquier momento.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">4. Seguridad de datos</h3>
+      <p>Implementamos medidas de seguridad razonables para proteger su información contra acceso no autorizado, alteración, divulgación o destrucción.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">5. Sus derechos</h3>
+      <p>Tiene derecho a acceder, rectificar o eliminar sus datos personales. Para ejercer estos derechos, contáctenos a través de WhatsApp al +57 350 241 2467.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">6. Cambios a esta política</h3>
+      <p>Nos reservamos el derecho de actualizar esta política en cualquier momento. Los cambios serán publicados en este sitio web.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TÉRMINOS Y CONDICIONES
+============================================================ -->
+<div id="terminos" class="bg-white border-t border-gray-200 py-14">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display font-extrabold text-2xl text-navy mb-6">📄 Términos y Condiciones</h2>
+    <div class="prose prose-sm text-gray-600 space-y-4">
+      <p><strong class="text-navy">Última actualización:</strong> Enero 2026</p>
+      <p style="color: #0D2C54;">Al acceder y utilizar el sitio web de <strong>Good Morning English Academy</strong> y al contratar nuestros servicios educativos, usted acepta los siguientes términos y condiciones.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">1. Servicios ofrecidos</h3>
+      <p style="color: #0D2C54;"><strong>Good Morning English Academy</strong> ofrece clases de inglés en línea en vivo, con enfoque conversacional, impartidas por profesores de las mejores universidades colombianas reconocidas. Las clases se realizan a través de plataformas digitales acordadas entre las partes.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">2. Inscripción y pagos</h3>
+      <p style="color: #0D2C54;">La inscripción se formaliza una vez realizado el pago correspondiente. Los precios y modalidades de pago serán informados directamente por nuestros asesores. Los pagos realizados no son reembolsables salvo en casos de fuerza mayor debidamente justificados.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4" >3. Suspención de clases</h3>
+      <p style="color: #0D2C54;">Para suspender  el tomar clases, se debe informar al coordinador o al profesor el motivo y fecha para evitar el cobro del siguiente periodo por lo menos con 15 días de anticipación. Esto quiere decir que en el momento que el estudiante quiera dejar de tomar las clases, se pausarán los cobros de los siguientes periodos informados. Funciona de igual manera para cuando el estudiante definitivamente quiera dejar de tomar clases.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">4. Responsabilidades del estudiante</h3>
+      <p style="color: #0D2C54;">El estudiante se compromete a: (a) asistir puntualmente a sus clases, (b) disponer de una conexión a internet estable, (c) mantener un comportamiento respetuoso con profesores y compañeros, y (d) cumplir con las actividades y materiales asignados.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">5. Propiedad intelectual</h3>
+      <p style="color: #0D2C54;">El contenido educativo, materiales y recursos proporcionados por <strong>Good Morning English Academy</strong> son de uso exclusivo de la Academia y están protegidos por las leyes de propiedad intelectual. Queda prohibida su reproducción o distribución sin autorización expresa.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">6. Limitación de responsabilidad</h3>
+      <p style="color: #0D2C54;"><strong>Good Morning English Academy</strong> no garantiza resultados específicos en el aprendizaje, ya que estos dependen del esfuerzo y dedicación individual de cada estudiante. La Academia se compromete a proporcionar instrucción de calidad por parte de docentes calificados.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">7. Legislación aplicable</h3>
+      <p style="color: #0D2C54;">Estos términos se rigen por las leyes de la República de Colombia. Cualquier disputa será resuelta en los tribunales competentes de Colombia.</p>
+      <h3 class="font-display font-bold text-navy text-base mt-4">8. Contacto</h3>
+      <p style="color: #0D2C54;">Para cualquier consulta relacionada con estos términos, contáctenos por WhatsApp al +57 350 241 2467 o a través de nuestras redes sociales.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="bg-[#060e1c] text-white">
+  <!-- Main footer -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="assets/images/Logo GME PNG.png" alt="Good Morning English" class="h-12 w-auto object-contain" onerror="this.style.display='none'" />
+          <div>
+            <div class="font-display font-extrabold text-lg leading-tight">Good Morning English</div>
+            <div class="text-gray-400 text-xs">Academia de Inglés · Latinoamérica</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-5">
+          Aprende inglés hablando desde el primer día. Profesores universitarios, precios justos, resultados reales.
+        </p>
+        <!-- Social icons large -->
+        <div class="flex gap-4">
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@good.morning.engl" target="_blank" rel="noopener"
+             class="w-11 h-11 bg-white/10 hover:bg-[#1BADE4] rounded-xl flex items-center justify-center transition-all hover:scale-110">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@GoodMorningEnglishp" target="_blank" rel="noopener"
+             class="w-11 h-11 bg-white/10 hover:bg-[#FF0000] rounded-xl flex items-center justify-center transition-all hover:scale-110">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/goodmorning.english/" target="_blank" rel="noopener"
+             class="w-11 h-11 bg-white/10 hover:bg-gradient-to-br rounded-xl flex items-center justify-center transition-all hover:scale-110"
+             style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;"
+             onmouseenter="this.style.background='linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)'"
+             onmouseleave="this.style.background='rgba(255,255,255,0.1)'">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-display font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Navegación</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="index.html#inicio" target="_blank" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="index.html#sobre" target="_blank" class="hover:text-white transition">Sobre Nosotros</a></li>
+          <li><a href="index.html#metodo" target="_blank" class="hover:text-white transition">Nuestro Método</a></li>
+          <li><a href="index.html#profesores" target="_blank" class="hover:text-white transition">Profesores</a></li>
+          <li><a href="index.html#porque" target="_blank" class="hover:text-white transition">¿Por qué nosotros?</a></li>
+          <li><a href="index.html#contacto" target="_blank" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal & Contact -->
+      <div>
+        <h4 class="font-display font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Legal</h4>
+        <ul class="space-y-2 text-sm text-gray-400 mb-6">
+          <li><a href="#privacidad" class="hover:text-white transition">Política de Privacidad</a></li>
+          <li><a href="#terminos" class="hover:text-white transition">Términos y Condiciones</a></li>
+        </ul>
+        <h4 class="font-display font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Respaldados por</h4>
+        <div class="flex items-center gap-3">
+          <img src="Logo_FUNGEVA.png" alt="FUNGEVA" class="h-10 w-10 object-contain rounded-full border border-white/20" onerror="this.style.display='none'" />
+          <span class="text-gray-400 text-xs">FUNGEVA<br>Fundación Generación de Avance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Políticas modals triggers line -->
+  <div class="border-t border-white/10 py-6 text-center">
+    <p class="text-gray-500 text-sm">© 2026 Good Morning English Academy · Todos los derechos reservados · Parte de <strong class="text-gray-400">FUNGEVA</strong></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // --- Navbar scroll behavior ---
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+      navbar.style.background = '#0D2C54';
+    }
+  });
+  // Initial state: transparent over hero
+  navbar.style.background = '#0D2C54';
+
+  // --- Mobile menu ---
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // --- Scroll reveal ---
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ══════════════════════════════════════════════════════════════
+  // INTEGRACIÓN CON GOOGLE SHEETS
+  // ══════════════════════════════════════════════════════════════
+  // INSTRUCCIONES PARA ACTIVAR (solo se hace una vez):
+  //
+  // PASO 1: Ve a https://docs.google.com/spreadsheets y crea una hoja nueva.
+  //         En la fila 1 pon estos encabezados exactos (una por columna):
+  //         Fecha | Nombre | Correo | Teléfono | Nivel | Mensaje
+  //
+  // PASO 2: Con la hoja abierta, ve al menú: Extensiones → Apps Script
+  //         Borra todo el código que aparece y pega el código del archivo
+  //         "google-apps-script.js" que viene junto a este HTML.
+  //
+  // PASO 3: En Apps Script, haz clic en "Implementar" → "Nueva implementación"
+  //         · Tipo: Aplicación web
+  //         · Ejecutar como: Yo (tu cuenta de Google)
+  //         · Quién tiene acceso: Cualquier usuario
+  //         Haz clic en "Implementar" y copia la URL que te da.
+  //
+  // PASO 4: Reemplaza el texto TU_URL_DE_APPS_SCRIPT_AQUI de abajo
+  //         con esa URL. Guarda el archivo. ¡Listo!
+  // ══════════════════════════════════════════════════════════════
+
+  const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwzxBdmwsFRyYqL4okuFN-PF5VZlFkMD0UArykKT57z9CJu8EHcSLveK12doI9gWjgp/exec';
+
+  function submitForm() {
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const level = document.getElementById('f-level').value;
+    const msg   = document.getElementById('f-msg').value.trim();
+    const errEl = document.getElementById('form-error');
+    const btn   = document.querySelector('#contact-form button');
+
+    // Validaciones
+    if (!name || !email || !phone || !level) {
+      errEl.textContent = '⚠️ Por favor completa todos los campos obligatorios.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      errEl.textContent = '⚠️ Ingresa un correo electrónico válido.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    errEl.classList.add('hidden');
+
+    // Estado de carga en el botón
+    const originalText = btn.textContent;
+    btn.textContent = '⏳ Enviando...';
+    btn.disabled = true;
+
+    // Si aún no has configurado la URL, solo muestra éxito (modo demo)
+    if (SHEETS_URL === 'TU_URL_DE_APPS_SCRIPT_AQUI') {
+      setTimeout(() => {
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('form-success').classList.remove('hidden');
+      }, 800);
+      return;
+    }
+
+    // Envío real a Google Sheets
+    const payload = { nombre: name, correo: email, telefono: phone, nivel: level, mensaje: msg };
+
+    fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors', // necesario para Apps Script web apps
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      // no-cors no devuelve respuesta legible, pero si no lanza error es exitoso
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('form-success').classList.remove('hidden');
+    })
+    .catch(() => {
+      errEl.textContent = '⚠️ Hubo un problema al enviar. Por favor escríbenos por WhatsApp.';
+      errEl.classList.remove('hidden');
+      btn.textContent = originalText;
+      btn.disabled = false;
+    });
+  }
+
+  // ── Palabras flotantes animadas en el Hero ──
+  (function () {
+    var words = [
+      'Hello!', 'Good morning!', 'How are you?', 'Speak English',
+      'Practice!', 'Conversation', 'Fluency', "Let's talk!",
+      'Nice to meet you', 'Tell me more', 'What do you think?',
+      'I understand', 'Could you repeat?', 'English', 'Learning',
+      'Thank you!', 'Of course!', 'Absolutely!', "Let's go!", 'Yes!',
+      'Good job!', 'Keep going!', 'You can do it!', 'Amazing!'
+    ];
+    var sizes = [16, 20, 24, 30, 36, 42];
+    var container = document.getElementById('hero-words');
+    if (!container) return;
+
+    function spawn() {
+      var el = document.createElement('div');
+      el.className = 'float-word';
+      el.textContent = words[Math.floor(Math.random() * words.length)];
+      el.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)] + 'px';
+      el.style.left = (Math.random() * 88) + '%';
+      var dur = 13 + Math.random() * 14;
+      el.style.animationDuration = dur + 's';
+      container.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dur * 1000);
+    }
+
+    // Arranca con 10 palabras escalonadas para que el fondo no esté vacío al inicio
+    for (var i = 0; i < 10; i++) { (function(delay){ setTimeout(spawn, delay); })(i * 1400); }
+    // Luego sigue generando de forma continua
+    setInterval(spawn, 2000);
+  })();
+</script>
+
+<!-- ============================================================
+     PLACEHOLDERS TO REPLACE — READ BEFORE PUBLISHING
+     ================================================================
+
+     📸 IMÁGENES (busca los comentarios "PLACEHOLDER" en el código):
+     1. HERO IMAGE: En la sección Hero, reemplaza el <div> gris con:
+        <img src="hero-estudiantes.jpg" alt="Estudiantes conversando" class="w-full h-full object-cover" />
+        Usa una foto real de estudiantes en clase o conversando felices.
+
+     2. SOBRE NOSOTROS: Reemplaza el <div> gris con foto del equipo o del aula:
+        <img src="equipo.jpg" alt="Equipo Good Morning English" class="w-full h-full object-cover" />
+
+     3. PROFESORES (4 tarjetas): Reemplaza cada <div> gris de foto con:
+        <img src="profesor-1.jpg" alt="Prof. Ana María Torres" class="w-full h-full object-cover" />
+        (y así para profesores 2, 3 y 4)
+
+     4. TESTIMONIOS: Los avatares con iniciales pueden mantenerse o reemplazarse con fotos reales.
+
+     🔗 FORMULARIO:
+     5. Si quieres que el formulario envíe correos reales, crea cuenta en https://formspree.io,
+        obtén tu Form ID y descomenta el fetch en la función submitForm() reemplazando YOUR_FORM_ID.
+
+     ✅ DATOS REALES YA INCLUIDOS:
+     - WhatsApp: +573502412467 ✓
+     - TikTok: https://www.tiktok.com/@good.morning.engl ✓
+     - YouTube: https://www.youtube.com/@GoodMorningEnglishp ✓
+     - Instagram: https://www.instagram.com/goodmorning.english/ ✓
+     - Logos: Good Morning English (unnamed.jpg) y FUNGEVA (Logo_FUNGEVA.png) ✓
+
+     🚀 PARA SUBIR A NETLIFY/VERCEL:
+     - Sube este index.html junto con las imágenes (unnamed.jpg, Logo_FUNGEVA.png)
+       y cualquier imagen adicional que hayas añadido a la misma carpeta.
+     - No se necesita build step — es HTML puro con Tailwind CDN.
+
+================================================================ -->
+</body>
+</html>
